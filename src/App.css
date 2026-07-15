@@ -1,0 +1,79 @@
+.app-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    background: #f5f6fa;
+}
+
+.app-main {
+    padding: 32px;
+}
+
+.sidebar {
+    padding: 24px;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+}
+
+.sidebar ul {
+    padding-left: 20px;
+}
+
+.sidebar li {
+    margin-bottom: 12px;
+}
+
+.header {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.header h1 {
+    margin: 0 0 8px;
+}
+
+.header p {
+    margin: 0;
+    color: #6b7280;
+}
+
+.dashboard {
+    display: grid;
+    gap: 16px;
+}
+
+.dashboard-card {
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.dashboard-card h3 {
+    margin: 0 0 8px;
+}
+
+.dashboard-card p {
+    margin: 0;
+    color: #4b5563;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.todo-item label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.todo-item.completed label span {
+    color: #9ca3af;
+    text-decoration: line-through;
+}
