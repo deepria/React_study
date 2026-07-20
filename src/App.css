@@ -77,3 +77,15 @@
     color: #9ca3af;
     text-decoration: line-through;
 }
+
+.todo-filters {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.todo-filters .selected {
+    color: white;
+    border-color: #2563eb;
+    background: #2563eb;
+}

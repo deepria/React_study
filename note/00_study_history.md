@@ -68,6 +68,9 @@ note/
   10_todo_completion_state.md
   11_todo_component_composition.md
   12_todo_filtering.md
+  13_todo_local_storage.md
+  14_use_effect_basics.md
+  15_study_goal.md
 ```
 
 ## 완료한 실습
@@ -238,6 +241,39 @@ function add(m) {
 - 조건부 `className`과 CSS로 완료 항목에 취소선 적용
 - 완료된 할 일도 정상 삭제되는지 확인
 
+### 11~12. 할 일 컴포넌트 분리와 필터링
+
+문서: `note/11_todo_component_composition.md`, `note/12_todo_filtering.md`
+
+완료한 내용:
+
+- `TodoForm`, `TodoList`, `TodoItem`, `TodoFilter`로 할 일 UI의 역할 분리
+- 전체·미완료·완료 필터 state와 `visibleTodos` 파생 데이터 적용
+- 필터별 항목 수와 빈 목록 안내 문구 처리
+
+### 13. 데이터 지속성
+
+문서: `note/13_todo_local_storage.md`
+
+완료한 내용:
+
+- `localStorage`에서 초기 할 일 불러오기
+- `todos` 변경 시 JSON 형태로 저장하기
+- 잘못된 저장 데이터와 빈 저장소를 안전하게 처리하기
+- 할 일 전체 초기화와 공부 시간 저장·복원 도전 과제 구현
+
+### 14. useEffect 의존성 배열과 cleanup
+
+문서: `note/14_use_effect_basics.md`
+
+완료한 내용:
+
+- `isTimerRunning` state로 자동 공부 타이머의 실행 상태 관리
+- `setInterval()`로 1분마다 공부 시간을 증가시키기
+- cleanup의 `clearInterval()`로 일시 정지 때 타이머 정리
+- 공부 시간 저장 effect와 브라우저 제목 effect를 타이머 effect에서 분리
+- 의존성 배열 경고를 해결하고 `npm run lint`를 경고 없이 통과
+
 현재 할 일 객체의 형태:
 
 ```jsx
@@ -290,9 +326,34 @@ Dashboard (state와 이벤트 함수)
        └─ TodoItem
 ```
 
+### 12. 필터 state로 할 일 목록 골라 보기
+
+문서: `note/12_todo_filtering.md`
+
+완료한 내용:
+
+- `filter` state로 현재 보기 방식 관리
+- `todos.filter()`로 `visibleTodos` 계산
+- 전체·미완료·완료 필터 버튼 구현
+- 선택한 필터 버튼에 `selected` className 적용
+- `TodoList`에는 원본 `todos`가 아닌 `visibleTodos` 전달
+- 필터별 할 일 개수 표시 기능 구현
+- 각 필터에서 결과가 없을 때 다른 안내 문구 표시
+- 필터링된 목록에서도 완료 변경과 삭제가 정상 동작하는지 확인
+
+현재 할 일 관련 구조:
+
+```text
+Dashboard (todos, filter state와 이벤트 함수)
+  ├─ TodoForm
+  ├─ TodoFilter
+  └─ TodoList (visibleTodos)
+       └─ TodoItem
+```
+
 ## 최근 검사 결과
 
-11번 실습을 마친 뒤 아래 검사를 통과했다.
+14번 실습을 마친 뒤 아래 검사를 통과했다.
 
 ```shell
 npm run lint
@@ -305,18 +366,65 @@ npm run build
 - 빈 값과 공백만 입력했을 때 등록 방지
 - 체크박스로 특정 할 일만 완료·미완료 전환
 - 완료 스타일 적용 및 완료된 할 일 삭제
+- 전체·미완료·완료 필터 전환
+- 필터별 개수 갱신과 빈 결과 안내 문구
+- 필터링된 목록에서 완료 변경·삭제
 - 기존 공부 시간 버튼과 60분 조건부 문구
+- 할 일 초기화와 공부 시간 저장·초기화 후 새로고침 유지
+- 자동 타이머 시작·일시 정지와 cleanup
+- 타이머 실행 중 브라우저 제목 변경, 정지 후 기본 제목 복원
 - `key`, `checked` 관련 브라우저 경고 없음
+
+## 다음 학습 과정
+
+문서: `note/15_study_goal.md`
+
+다음 실습에서는 `studyMinutes`를 기준으로 주간 목표와 달성률을 만든다.
+
+- `weeklyGoal`, `goalInput` state로 목표 시간과 숫자 입력값 분리
+- `studyMinutes`, `weeklyGoal`에서 `goalProgress` 파생 데이터 계산
+- 목표 변경 폼과 100% 달성 메시지 추가
+- 기존 `Goal` 정적 카드를 실제 목표 카드로 교체
+
+실습 코드는 사용자가 직접 작성한 뒤 검사 요청을 한다.
 
 ## 현재 코드에서 눈여겨볼 점
 
-### 1. `Dashboard.jsx`에 주석 코드가 남아 있음
+### 1. 필터링은 원본 배열을 바꾸지 않는다
 
-학습용으로 남긴 이전 방식의 `map` 코드가 주석 처리되어 있다.
+`todos`는 모든 할 일 데이터를 유지하고, `visibleTodos`만 화면에 보여 줄 값을 계산한다.
 
-다음 세션에서 코드 정리를 한다면 이 주석은 삭제해도 된다.
+```jsx
+const visibleTodos = todos.filter((todo) => {
+  if (filter === 'active') return !todo.completed
+  if (filter === 'completed') return todo.completed
+  return true
+})
+```
 
-### 2. import와 JSX 스타일
+필터를 바꿔도 할 일이 삭제되지 않는 이유는 원본 `todos`를 수정하지 않기 때문이다.
+
+### 2. 필터 버튼은 별도 컴포넌트다
+
+`TodoFilter`가 필터 버튼과 필터별 개수를 담당한다. `Dashboard`는 `filter`와 `setFilter`를 props로 전달한다.
+
+### 3. effect는 책임별로 분리한다
+
+자동 타이머, 저장, 브라우저 제목 변경은 모두 side effect이지만 실행 조건이 다르다. 각 effect는 필요한 값만 의존성 배열에 넣는다.
+
+```jsx
+useEffect(() => {
+  // 타이머 생성과 cleanup
+}, [isTimerRunning])
+
+useEffect(() => {
+  // 공부 시간 저장과 제목 변경
+}, [isTimerRunning, studyMinutes])
+```
+
+이렇게 나누면 lint가 알려 주는 의존성 배열 경고를 피하고, 각 effect의 역할도 명확해진다.
+
+### 4. import와 JSX 스타일
 
 현재 코드는 아래처럼 작성된 부분이 있다.
 
@@ -332,7 +440,7 @@ import { useState } from 'react'
 
 지금 단계에서는 기능 학습이 우선이므로 필수 수정 사항은 아니다.
 
-### 3. 할 일 목록의 `id`와 `key`
+### 5. 할 일 목록의 `id`와 `key`
 
 할 일 객체의 `id`는 데이터 항목을 구분하고, JSX의 `key`는 React가 목록 항목을 구분할 때 사용한다.
 
@@ -344,41 +452,35 @@ import { useState } from 'react'
 
 ## 다음에 진행할 단계
 
-다음 단계는 **필터 state로 할 일 목록을 골라 보기**이다.
+다음 단계는 **주간 공부 목표를 만들고 달성률을 계산하기**이다.
 
 추천 문서명:
 
 ```text
-note/12_todo_filtering.md
+note/15_study_goal.md
 ```
 
 다음 목표:
 
-- `filter` state 만들기
-- 전체·미완료·완료 버튼으로 필터 값 변경하기
-- `filter()`로 화면에 보여 줄 목록 만들기
-- `TodoList`에 필터링된 목록 전달하기
-- 현재 선택된 필터 버튼에 조건부 className 적용하기
+- 주간 목표 시간 state 만들기
+- 현재 공부 시간과 목표 시간을 비교해 달성률 계산하기
+- 목표 달성 여부를 조건부 렌더링으로 보여 주기
+- 목표 데이터를 localStorage에 저장하기
 
 핵심 흐름:
 
 ```text
-filter state 변경
-  → todos.filter(...)로 보여 줄 배열 계산
-  → TodoList에 계산한 배열 전달
-  → 선택한 조건의 TodoItem만 렌더링
+studyMinutes와 weeklyGoal 변경
+  → 달성률 계산
+  → 목표 달성 상태 표시
 ```
 
 다음 단계의 핵심 개념:
 
 ```jsx
-const visibleTodos = todos.filter((todo) => {
-  if (filter === 'active') return !todo.completed
-  if (filter === 'completed') return todo.completed
-  return true
-})
+const progress = Math.min((studyMinutes / weeklyGoal) * 100, 100)
 ```
 
 ## 이어받는 세션을 위한 한 줄 요약
 
-현재는 React 기본 구조, props, 목록 렌더링, state, controlled input, 배열 state의 추가·삭제, 체크박스 완료 상태, 컴포넌트 분리까지 완료했다. 다음은 filter state와 `filter()`를 사용해 전체·미완료·완료 목록을 전환하는 단계다.
+현재는 React 기본 구조, props, 목록 렌더링, state, controlled input, 배열 state의 추가·삭제, 체크박스 완료 상태, 컴포넌트 분리, 필터링, localStorage 지속성, useEffect와 cleanup까지 완료했다. 다음은 주간 공부 목표와 달성률을 만드는 단계다.

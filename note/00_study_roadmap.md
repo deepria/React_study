@@ -8,9 +8,11 @@
 | --- | --- | --- | --- |
 | 1~6 | 완료 | React 기초와 화면 구조 | Vite 앱, 레이아웃, 재사용 카드, props, `map` |
 | 7~11 | 완료 | state 기반 할 일 관리 | 입력, 추가·삭제, 완료 처리, 컴포넌트 분리 |
-| 12 | 다음 | 목록 필터링 | 전체·미완료·완료 보기 전환 |
-| 13~14 | 예정 | 데이터 지속성 | 새로고침 후에도 유지되는 할 일 |
-| 15~17 | 예정 | 대시보드 기능 확장 | 목표, 메모, 공부 기록 |
+| 12 | 완료 | 목록 필터링 | 전체·미완료·완료 보기 전환 |
+| 13 | 완료 | 데이터 지속성 | 새로고침 후에도 유지되는 할 일과 공부 시간 |
+| 14 | 완료 | `useEffect` 심화 | 자동 타이머와 cleanup |
+| 15 | 다음 | 주간 공부 목표 | 목표 시간 입력과 달성률 표시 |
+| 16~17 | 예정 | 대시보드 기능 확장 | 메모, 공부 기록 |
 | 18~19 | 예정 | 여러 페이지와 API | Router, 비동기 데이터 처리 |
 | 20~23 | 예정 | 완성도 높이기 | 접근성, 테스트, 성능, TypeScript, 배포 |
 
@@ -38,7 +40,7 @@
 
 핵심 개념: `useState`, 이벤트 처리, 함수형 업데이트, 불변성, `filter`, 객체 스프레드, 콜백 props
 
-## 3단계. 목록 필터링과 파생 데이터 — 다음
+## 3단계. 목록 필터링과 파생 데이터 — 완료
 
 학습 문서: `12_todo_filtering.md`
 
@@ -50,33 +52,45 @@
 
 핵심 개념: 파생 데이터, 배열 `filter()`, 조건부 `className`, 단방향 데이터 흐름
 
-## 4단계. 데이터 지속성 — 예정
+## 4단계. 데이터 지속성 — 완료
 
-예정 학습 문서: `13.local_storage.md`, `14.use_effect.md`
+학습 문서: `13_todo_local_storage.md`
 
 - `localStorage`에서 초기 할 일 불러오기
 - `todos`가 변경될 때 브라우저 저장소에 저장하기
-- 새로고침 뒤에도 데이터가 남는지 확인하기
+- 새로고침 뒤에도 할 일과 공부 시간이 남는지 확인하기
 - 저장 데이터가 없거나 형식이 잘못된 경우 안전하게 처리하기
+
+핵심 개념: `localStorage`, JSON 직렬화/역직렬화, 초기 state
+
+## 5단계. useEffect 심화 — 완료
+
+학습 문서: `14_use_effect_basics.md`
+
 - 의존성 배열을 기준으로 effect가 실행되는 시점 이해하기
-- 타이머·이벤트 리스너처럼 정리가 필요한 effect에 cleanup 적용하기
+- 자동 공부 타이머에 `setInterval()`과 cleanup 적용하기
+- 타이머, 저장, 브라우저 제목 effect의 책임 분리하기
+- state 변경과 side effect를 구분하기
 
-핵심 개념: `useEffect`, side effect, JSON 직렬화/역직렬화, 의존성 배열, cleanup
+핵심 개념: `useEffect`, side effect, 의존성 배열, cleanup
 
-## 5단계. 대시보드 기능 확장 — 예정
+## 6단계. 대시보드 기능 확장 — 다음
 
-예정 학습 문서: `15.study_goal.md` ~ `17.study_log.md`
+다음 학습 문서: `15_study_goal.md`
 
 - 주간 공부 목표 생성 및 달성률 표시
+
+이후 예정 학습 문서: `16_study_memo.md`, `17_study_log.md`
+
 - 메모 추가·삭제와 최근 메모 표시
 - 날짜별 공부 시간 기록과 합계 계산
 - 대시보드 카드에 각 기능의 요약 정보 연결
 
 핵심 개념: 객체·배열 state 확장, 계산된 값, 폼 재사용, 컴포넌트 설계
 
-## 6단계. 여러 페이지 구성 — 예정
+## 7단계. 여러 페이지 구성 — 예정
 
-예정 학습 문서: `18.react_router.md`
+예정 학습 문서: `18_react_router.md`
 
 - `react-router-dom` 설치
 - 대시보드, 할 일, 메모, 공부 기록 페이지 생성
@@ -85,9 +99,9 @@
 
 핵심 개념: Router, Route, Link/NavLink, 페이지 컴포넌트, 중첩 레이아웃
 
-## 7단계. 외부 API와 비동기 처리 — 예정
+## 8단계. 외부 API와 비동기 처리 — 예정
 
-예정 학습 문서: `19.fetch_api.md`
+예정 학습 문서: `19_fetch_api.md`
 
 - 간단한 공개 API에서 데이터 가져오기
 - 로딩·성공·오류 상태를 각각 화면에 표시하기
@@ -96,9 +110,9 @@
 
 핵심 개념: `fetch`, `async`/`await`, loading/error state, `useEffect`
 
-## 8단계. 사용성·품질·배포 — 예정
+## 9단계. 사용성·품질·배포 — 예정
 
-예정 학습 문서: `20.accessibility_forms.md` ~ `23.deploy.md`
+예정 학습 문서: `20_accessibility_forms.md` ~ `23_deploy.md`
 
 - 폼 검증과 오류·성공 피드백 추가
 - `label`, 버튼 상태, 키보드 조작을 고려한 접근성 개선
@@ -115,10 +129,10 @@
 
 | 문서 | 주제 | 반드시 확인할 것 |
 | --- | --- | --- |
-| `20.accessibility_forms.md` | 폼 검증과 접근성 | 빈 입력 오류, `label`, 키보드 조작, 비활성 버튼의 이유 |
-| `21.responsive_testing.md` | 반응형 UI와 테스트 | 모바일 레이아웃, 빈 상태, 핵심 상호작용 테스트 |
-| `22.performance_typescript.md` | 성능 기본과 TypeScript | 불필요한 memoization 피하기, props·state 타입 선언 |
-| `23.deploy.md` | 최종 점검과 배포 | lint·build·테스트 통과, 배포 URL과 README |
+| `20_accessibility_forms.md` | 폼 검증과 접근성 | 빈 입력 오류, `label`, 키보드 조작, 비활성 버튼의 이유 |
+| `21_responsive_testing.md` | 반응형 UI와 테스트 | 모바일 레이아웃, 빈 상태, 핵심 상호작용 테스트 |
+| `22_performance_typescript.md` | 성능 기본과 TypeScript | 불필요한 memoization 피하기, props·state 타입 선언 |
+| `23_deploy.md` | 최종 점검과 배포 | lint·build·테스트 통과, 배포 URL과 README |
 
 ## 단계별 완료 기준
 
